@@ -4,17 +4,41 @@
   let profile = null;
   let error = "";
   let currentView = "home";
+  let currentProjectSlug = "";
+
+  $: projects = profile?.work?.items ?? [];
+  $: featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
+  $: activeProject =
+    projects.find((project) => project.slug === currentProjectSlug) ?? projects[0];
+  $: activeProjectIndex = projects.findIndex(
+    (project) => project.slug === activeProject?.slug
+  );
+  $: nextProject =
+    projects.length > 1
+      ? projects[(activeProjectIndex + 1) % projects.length]
+      : null;
+
+  const scrollTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const setView = (view) => {
     currentView = view;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    currentProjectSlug = "";
+    scrollTop();
+  };
+
+  const openProject = (slug) => {
+    currentProjectSlug = slug;
+    currentView = "project";
+    scrollTop();
   };
 
   onMount(async () => {
     try {
       const response = await fetch("/api/profile");
       if (!response.ok) {
-        throw new Error("Failed to load profile content.");
+        throw new Error("Failed to load site content.");
       }
 
       profile = await response.json();
@@ -25,14 +49,14 @@
 </script>
 
 <svelte:head>
-  <title>Thomas Ogolla | Performance Growth Systems</title>
+  <title>Tom Ogolla | CX & Performance </title>
 </svelte:head>
 
 {#if error}
   <main class="status-shell">
     <section class="status-card">
       <p class="eyebrow">Content error</p>
-      <h1>The profile content could not be loaded.</h1>
+      <h1>The site content could not be loaded.</h1>
       <p>{error}</p>
     </section>
   </main>
@@ -40,21 +64,22 @@
   <main class="status-shell">
     <section class="status-card">
       <p class="eyebrow">Loading</p>
-      <h1>Loading growth systems site...</h1>
+      <h1>Loading site...</h1>
     </section>
   </main>
 {:else}
   <div class="site-shell">
     <header class="topbar">
       <button class="brand" type="button" on:click={() => setView("home")}>
-        {profile.brand.name}
+        <span>{profile.brand.name}</span>
+
       </button>
 
       <nav class="nav" aria-label="Primary">
         {#each profile.nav as item}
           <button
             type="button"
-            class:active={currentView === item.id}
+            class:active={currentView === item.id || (item.id === "work" && currentView === "project")}
             on:click={() => setView(item.id)}
           >
             {item.label}
@@ -65,403 +90,449 @@
 
     {#if currentView === "home"}
       <main>
-        <section class="hero-section">
-          <div class="hero-copy">
-            <p class="eyebrow badge">{profile.home.eyebrow}</p>
-            <h1>
-              I help businesses turn ads, data, CRM, and operations into
-              <span>measurable growth systems.</span>
-            </h1>
-            <p class="lead">{profile.home.lead}</p>
-
-            <div class="actions">
-              {#each profile.home.actions as action}
-                <button class={`button ${action.style}`} type="button" on:click={() => setView(action.view)}>
-                  {action.label}
-                  {#if action.style === "primary"}
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-                  {/if}
-                </button>
-              {/each}
+        <section class="home-hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">{profile.brand.positioning}</p>
+              <h1>{profile.home.headline}</h1>
+              <p>{profile.home.subheadline}</p>
+              <div class="actions">
+                {#each profile.home.ctas as action}
+                  <button
+                    class={`button ${action.style}`}
+                    type="button"
+                    on:click={() => setView(action.view)}
+                  >
+                    {action.label}
+                  </button>
+                {/each}
+              </div>
             </div>
+
+            <aside class="hero-media">
+              <img src={profile.images.hero} alt="Consulting workspace with systems planning" />
+            </aside>
           </div>
 
-          <div class="hero-images" aria-label="Work imagery">
-            <img class="image-tall" src={profile.images.meeting} alt="People discussing business systems" />
-            <img src={profile.images.dashboard} alt="Analytics dashboard" />
-            <img src={profile.images.planning} alt="Planning and operations work" />
+          <div class="service-summary">
+            <p>{profile.home.summary}</p>
           </div>
         </section>
 
-        <section class="band problem-section">
-          <div class="section-heading narrow">
-            <h2>{profile.home.problem.title}</h2>
+        <section class="section selected-work">
+          <div class="section-heading">
+            <p class="eyebrow">Selected Work</p>
+            <h2>Systems that connect growth activity to operational visibility.</h2>
           </div>
 
-          <div class="problem-grid">
-            {#each profile.home.problem.items as item}
-              <article class="problem-card">
-                <span aria-hidden="true">x</span>
+          <div class="featured-grid">
+            {#each featuredProjects as project}
+              <button class="featured-card" type="button" on:click={() => openProject(project.slug)}>
+                <img src={project.image} alt={`${project.name} preview`} />
+                <span>{project.tags[0]}</span>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+              </button>
+            {/each}
+          </div>
+        </section>
+
+        <section class="section services-preview">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Services</p>
+              <h2>Strategy, systems, and execution across the growth stack.</h2>
+            </div>
+            <button class="text-link" type="button" on:click={() => setView("services")}>
+              Explore Services
+            </button>
+          </div>
+
+          <div class="pillar-grid">
+            {#each profile.services.categories.slice(0, 4) as service}
+              <article class="pillar-card">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
+            {/each}
+          </div>
+        </section>
+
+        <section class="framework-band">
+          <div>
+            <p class="eyebrow">Performance Framework</p>
+            <h2>Acquisition > Commerce > CRM > Operations > Reporting > Decisions</h2>
+          </div>
+          <div class="framework-steps">
+            {#each profile.home.framework as item}
+              <span>{item}</span>
+            {/each}
+          </div>
+        </section>
+
+        <section class="section about-preview">
+          <div class="about-copy">
+            <p class="eyebrow">About</p>
+            <h2>A systems-first operator for growth infrastructure.</h2>
+          </div>
+          <p>{profile.home.aboutPreview}</p>
+          <button class="text-link" type="button" on:click={() => setView("about")}>
+            Read About
+          </button>
+        </section>
+
+        <section class="cta-panel">
+          <p class="eyebrow">Start</p>
+          <h2>{profile.home.finalCta.headline}</h2>
+          <p>{profile.home.finalCta.body}</p>
+          <button class="button primary" type="button" on:click={() => setView("contact")}>
+            Start a Project
+          </button>
+        </section>
+      </main>
+    {:else if currentView === "work"}
+      <main class="page-shell">
+        <section class="page-hero">
+          <p class="eyebrow">Work</p>
+          <h1>{profile.work.headline}</h1>
+          <p>{profile.work.subheadline}</p>
+        </section>
+
+        <section class="work-list" aria-label="Project list">
+          {#each projects as project}
+            <div
+              class="work-card"
+              role="button"
+              tabindex="0"
+              on:click={() => openProject(project.slug)}
+              on:keydown={(event) => {
+                if (event.key === "Enter" || event.key === " ") openProject(project.slug);
+              }}
+            >
+              <div class="work-image">
+                <img src={project.image} alt={`${project.name} landscape preview`} />
+              </div>
+              <div class="work-content">
+                <div>
+                  <p class="eyebrow">{project.domain}</p>
+                  <h2>{project.name}</h2>
+                  <p>{project.description}</p>
+                </div>
+                <div class="tag-row">
+                  {#each project.tags as tag}
+                    <span>{tag}</span>
+                  {/each}
+                </div>
+                <p class="outcome"><strong>Outcome:</strong> {project.outcome}</p>
+                <a
+                  class="website-link"
+                  href={project.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  on:click|stopPropagation
+                >
+                  View website
+                </a>
+              </div>
+            </div>
+          {/each}
+        </section>
+
+        <section class="cta-panel compact">
+          <h2>Need a similar system?</h2>
+          <button class="button primary" type="button" on:click={() => setView("contact")}>
+            Start a Project
+          </button>
+        </section>
+      </main>
+    {:else if currentView === "project" && activeProject}
+      <main class="page-shell project-detail">
+        <section class="project-hero">
+          <button class="back-link" type="button" on:click={() => setView("work")}>
+            Back to Work
+          </button>
+          <p class="eyebrow">{activeProject.domain}</p>
+          <h1>{activeProject.name}</h1>
+          <p>{activeProject.description}</p>
+          <div class="project-meta">
+            <span>Client/domain: {activeProject.domain}</span>
+            <span>Period: {activeProject.period}</span>
+          </div>
+          <div class="tag-row">
+            {#each activeProject.tags as tag}
+              <span>{tag}</span>
+            {/each}
+          </div>
+          <div class="project-actions">
+            <a
+              class="website-link"
+              href={activeProject.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View website
+            </a>
+          </div>
+        </section>
+
+        <img class="project-cover" src={activeProject.image} alt={`${activeProject.name} cover`} />
+
+        <section class="detail-grid">
+          <article>
+            <p class="eyebrow">Overview</p>
+            <h2>What the business needed</h2>
+            <p>{activeProject.overview}</p>
+          </article>
+          <article>
+            <p class="eyebrow">Challenge</p>
+            <h2>What was fragmented</h2>
+            <p>{activeProject.challenge}</p>
+          </article>
+          <article>
+            <p class="eyebrow">Solution</p>
+            <h2>What was built and improved</h2>
+            <p>{activeProject.solution}</p>
+          </article>
+          <article>
+            <p class="eyebrow">Outcome</p>
+            <h2>What changed</h2>
+            <p>{activeProject.outcome}</p>
+          </article>
+        </section>
+
+        {#if activeProject.highlights}
+          <section class="project-highlights">
+            <p class="eyebrow">What I did</p>
+            <div>
+              {#each activeProject.highlights as highlight}
+                <article>
+                  <h2>{highlight.title}</h2>
+                  <p>{highlight.description}</p>
+                </article>
+              {/each}
+            </div>
+          </section>
+        {/if}
+
+        <section class="services-used">
+          <p class="eyebrow">Services involved</p>
+          <div class="service-chip-grid">
+            {#each activeProject.services as service}
+              <span>{service}</span>
+            {/each}
+          </div>
+        </section>
+
+        <section class="system-view">
+          <div class="section-heading">
+            <p class="eyebrow">System View</p>
+            <h2>How the system connects</h2>
+          </div>
+          <div class="system-diagram" aria-label="System connection diagram">
+            <span>Acquisition</span>
+            <span>Website/Store</span>
+            <span>CRM/Pipeline</span>
+            <span>ERP/Operations</span>
+            <span>Dashboard/Reporting</span>
+            <span>Growth decisions</span>
+          </div>
+        </section>
+
+        <section class="project-footer-cta">
+          <div>
+            <p class="eyebrow">Need a similar system?</p>
+            <h2>Start a project.</h2>
+          </div>
+          <div class="project-footer-actions">
+            <a
+              class="button secondary"
+              href={activeProject.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Website
+            </a>
+            <button class="button primary" type="button" on:click={() => setView("contact")}>
+              Start a Project
+            </button>
+            {#if nextProject}
+              <button class="button secondary" type="button" on:click={() => openProject(nextProject.slug)}>
+                Next Project
+              </button>
+            {/if}
+          </div>
+        </section>
+      </main>
+    {:else if currentView === "services"}
+      <main class="page-shell">
+        <section class="page-hero">
+          <p class="eyebrow">Services</p>
+          <h1>{profile.services.headline}</h1>
+          <p>{profile.services.subheadline}</p>
+        </section>
+
+        <section class="service-list">
+          {#each profile.services.categories as service, index}
+            <article class="service-row">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h2>{service.title}</h2>
+                <p>{service.description}</p>
+              </div>
+              <ul>
+                {#each service.includes as item}
+                  <li>{item}</li>
+                {/each}
+              </ul>
+            </article>
+          {/each}
+        </section>
+
+        <section class="engagement-panel">
+          <p class="eyebrow">How engagements work</p>
+          <div>
+            {#each profile.services.engagements as item, index}
+              <article>
+                <span>{String(index + 1).padStart(2, "0")}</span>
                 <p>{item}</p>
               </article>
             {/each}
           </div>
         </section>
 
-        <section class="section-block">
-          <div class="section-heading split">
-            <div>
-              <h2>{profile.home.servicesTitle}</h2>
-              <p>{profile.home.servicesLead}</p>
-            </div>
-            <button class="button primary compact" type="button" on:click={() => setView("services")}>
-              All Services
-            </button>
-          </div>
-
-          <div class="service-grid">
-            {#each profile.services.items as service}
-              <article class="service-card">
-                <div class="icon-box" aria-hidden="true"></div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </article>
-            {/each}
-          </div>
-        </section>
-
-        <section class="gallery-section">
-          <p class="eyebrow">{profile.home.workLabel}</p>
-          <div class="gallery-grid">
-            <img src={profile.images.team} alt="Team working through a project" />
-            <img src={profile.images.workshop} alt="Strategy workshop" />
-            <img src={profile.images.analytics} alt="Analytics reporting workspace" />
-            <img src={profile.images.planning} alt="Operational planning session" />
-          </div>
-        </section>
-      </main>
-    {:else if currentView === "services"}
-      <main class="page-section">
-        <section class="page-intro">
-          <h1>{profile.services.title}</h1>
-          <p>{profile.services.lead}</p>
-        </section>
-
-        <div class="expanded-service-grid">
-          {#each profile.services.items as service}
-            <article class="expanded-card">
-              <div class="icon-box" aria-hidden="true"></div>
-              <div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <div class="tag-list">
-                  {#each service.tags as tag}
-                    <span>{tag}</span>
-                  {/each}
-                </div>
-              </div>
-            </article>
-          {/each}
-        </div>
-
-        <section class="section-block flush">
-          <h2 class="small-title">Case Study Previews</h2>
-          <div class="case-grid">
-            {#each profile.services.caseStudies as study}
-              <article class="case-card">
-                <h3>{study.title}</h3>
-                <p class="label">Problem</p>
-                <p>{study.problem}</p>
-                <p class="label">Solution</p>
-                <p>{study.solution}</p>
-                <p class="label">Result</p>
-                <strong>{study.result}</strong>
-              </article>
-            {/each}
-          </div>
-          <button class="button primary lower" type="button" on:click={() => setView("contact")}>
-            Request a Growth Systems Audit
+        <section class="cta-panel compact">
+          <h2>Need clearer growth infrastructure?</h2>
+          <button class="button primary" type="button" on:click={() => setView("contact")}>
+            Start the Conversation
           </button>
         </section>
       </main>
-    {:else if currentView === "framework"}
-      <main class="page-section">
-        <section class="page-intro">
-          <h1>{profile.framework.title}</h1>
-          <p>{profile.framework.lead}</p>
-        </section>
-
-        <div class="framework-grid">
-          {#each profile.framework.steps as step}
-            <article class="framework-card">
-              <span class="step-number">{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              <ul>
-                {#each step.points as point}
-                  <li>{point}</li>
-                {/each}
-              </ul>
-            </article>
-          {/each}
-        </div>
-
-        <section class="process-panel">
-          <h2 class="small-title">How It Works</h2>
-          <div class="process-track">
-            {#each profile.framework.steps as step, index}
-              <article>
-                <span>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </article>
-              {#if index < profile.framework.steps.length - 1}
-                <div class="connector" aria-hidden="true"></div>
-              {/if}
-            {/each}
-          </div>
-        </section>
-
-        <div class="gallery-grid lower-gallery">
-          <img src={profile.images.dashboard} alt="Framework in action dashboard" />
-          <img src={profile.images.team} alt="Framework workshop" />
-          <img src={profile.images.analytics} alt="Reporting workflow" />
-          <img src={profile.images.workshop} alt="Team planning growth systems" />
-        </div>
-        <button class="button primary lower" type="button" on:click={() => setView("contact")}>
-          Start Your Growth Systems Journey
-        </button>
-      </main>
-    {:else if currentView === "projects"}
-      <main class="page-section">
-        <section class="page-intro">
-          <h1>{profile.projects.title}</h1>
-          <p>{profile.projects.lead}</p>
-        </section>
-
-        <div class="project-list">
-          {#each profile.projects.items as project}
-            <article class="project-card">
-              <div class="project-main">
-                <span class="category">{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <p class="label">Technologies</p>
-                <div class="tech-list">
-                  {#each project.technologies as technology}
-                    <span>{technology}</span>
-                  {/each}
-                </div>
-              </div>
-
-              <aside class="metrics-panel">
-                <p class="label">Key Metrics</p>
-                {#each project.metrics as metric}
-                  <div class="metric-row">
-                    <strong>{metric.value}</strong>
-                    <span>{metric.label}</span>
-                  </div>
-                {/each}
-              </aside>
-
-              {#if project.pipeline.length}
-                <div class="pipeline">
-                  <p class="label">Workflow Pipeline</p>
-                  <div>
-                    {#each project.pipeline as step}
-                      <span>{step}</span>
-                    {/each}
-                  </div>
-                </div>
-              {/if}
-            </article>
-          {/each}
-        </div>
-        <button class="button primary lower" type="button" on:click={() => setView("contact")}>
-          Discuss Your Project
-        </button>
-      </main>
-    {:else if currentView === "experience"}
-      <main class="page-section">
-        <section class="page-intro">
-          <h1>{profile.experience.title}</h1>
-          <p>{profile.experience.lead}</p>
-        </section>
-
-        <div class="stats-grid">
-          {#each profile.experience.stats as stat}
-            <article>
-              <strong>{stat.value}</strong>
-              <h3>{stat.label}</h3>
-              <p>{stat.detail}</p>
-            </article>
-          {/each}
-        </div>
-
-        <section class="section-block flush">
-          <h2 class="small-title">Technical Expertise</h2>
-          <div class="expertise-grid">
-            {#each profile.experience.expertise as group}
-              <article class="expertise-card">
-                <h3>{group.title}</h3>
-                <div class="tag-list">
-                  {#each group.skills as skill}
-                    <span>{skill}</span>
-                  {/each}
-                </div>
-              </article>
-            {/each}
-          </div>
-        </section>
-
-        <section class="work-card">
-          <h2 class="small-title">Notable Work</h2>
-          {#each profile.experience.notableWork as item}
-            <article>
-              <h3>{item.title}</h3>
-              <p>{item.detail}</p>
-            </article>
-          {/each}
-        </section>
-      </main>
     {:else if currentView === "about"}
-      <main class="page-section">
-        <section class="page-intro">
-          <h1>{profile.about.title}</h1>
-          <p>{profile.about.lead}</p>
+      <main class="page-shell">
+        <section class="page-hero about-hero">
+          <p class="eyebrow">About</p>
+          <h1>{profile.about.headline}</h1>
         </section>
 
-        <div class="about-gallery">
-          <img class="tall" src={profile.images.workshop} alt="Consulting work" />
-          <img src={profile.images.team} alt="Team meeting" />
-          <img src={profile.images.dashboard} alt="Business data" />
-        </div>
+        <section class="about-layout">
+          <div class="about-text">
+            {#each profile.about.body as paragraph}
+              <p>{paragraph}</p>
+            {/each}
+          </div>
+          <img src={profile.images.operations} alt="Operations planning and reporting" />
+        </section>
 
-        <section class="work-card">
-          <h2 class="small-title">Background</h2>
-          {#each profile.about.background as paragraph}
-            <p>{paragraph}</p>
+        <section class="proof-grid">
+          {#each profile.about.positioning as item}
+            <article>
+              <p>{item}</p>
+            </article>
           {/each}
-          <div class="competency-wrap">
-            <p class="label">Core Competencies</p>
-            <div class="competency-grid">
-              {#each profile.about.competencies as competency}
-                <article>
-                  <h3>{competency.title}</h3>
-                  <p>{competency.description}</p>
-                </article>
-              {/each}
-            </div>
+        </section>
+
+        <section class="thinking-section">
+          <div class="section-heading">
+            <p class="eyebrow">How I think</p>
+            <h2>Performance improves when the operating system gets clearer.</h2>
+          </div>
+          <div class="thinking-list">
+            {#each profile.about.thinking as item}
+              <p>{item}</p>
+            {/each}
           </div>
         </section>
 
-        <section class="cta-panel">
-          <h2>{profile.brand.summary}</h2>
+        <section class="capabilities-section">
+          <p class="eyebrow">Capabilities</p>
+          <div class="service-chip-grid">
+            {#each profile.about.capabilities as capability}
+              <span>{capability}</span>
+            {/each}
+          </div>
+        </section>
+
+        <section class="cta-panel compact">
+          <h2>Let's connect the systems behind your growth.</h2>
           <button class="button primary" type="button" on:click={() => setView("contact")}>
-            Let's Work Together
+            Contact Tom
           </button>
         </section>
       </main>
     {:else if currentView === "contact"}
-      <main class="page-section">
-        <section class="page-intro">
-          <h1>{profile.contact.title}</h1>
-          <p>{profile.contact.lead}</p>
+      <main class="page-shell">
+        <section class="page-hero">
+          <p class="eyebrow">Contact</p>
+          <h1>{profile.contact.headline}</h1>
+          <p>{profile.contact.subheadline}</p>
         </section>
 
-        <div class="contact-layout">
+        <section class="contact-layout">
           <form class="contact-form">
-            <h2 class="small-title">{profile.contact.formTitle}</h2>
             <label>
               Name
-              <input placeholder="Your full name" />
+              <input placeholder="Your name" />
             </label>
             <label>
               Email
-              <input type="email" placeholder="your.email@company.com" />
+              <input type="email" placeholder="you@company.com" />
             </label>
             <label>
               Company
-              <input placeholder="Your company name" />
+              <input placeholder="Company name" />
             </label>
             <label>
-              Service Interest
+              Website
+              <input placeholder="https://example.com" />
+            </label>
+            <label>
+              What do you need help with?
               <select>
-                <option>Select a service</option>
-                {#each profile.contact.services as service}
-                  <option>{service}</option>
+                {#each profile.contact.serviceOptions as option}
+                  <option>{option}</option>
                 {/each}
               </select>
             </label>
             <label>
               Message
-              <textarea rows="5" placeholder="Tell me about your current systems and what you're looking to improve..."></textarea>
+              <textarea rows="6" placeholder="Tell me what is fragmented, unclear, manual, or underperforming."></textarea>
             </label>
-            <button class="button primary full" type="button">Send Message</button>
+            <button class="button primary full" type="button">Start the conversation</button>
           </form>
 
-          <aside class="contact-side">
-            <section class="side-card">
-              <h2 class="small-title">Get in Touch</h2>
+          <aside class="contact-aside">
+            <img src={profile.images.brand} alt="Strategy conversation" />
+            <div class="contact-details">
               {#each profile.contact.details as detail}
-                <article class="contact-detail">
-                  <span class="icon-box small" aria-hidden="true"></span>
-                  <div>
-                    <p>{detail.label}</p>
-                    <strong>{detail.value}</strong>
-                  </div>
+                <article>
+                  <p>{detail.label}</p>
+                  <strong>{detail.value}</strong>
                 </article>
               {/each}
-            </section>
-
-            <section class="side-card muted">
-              <h2 class="small-title">What to Expect</h2>
-              <ul>
-                {#each profile.contact.expectations as item}
-                  <li>{item}</li>
-                {/each}
-              </ul>
-            </section>
-
-            <img class="contact-image" src={profile.images.team} alt="Collaboration session" />
+            </div>
           </aside>
-        </div>
+        </section>
       </main>
     {/if}
 
     <footer class="footer">
-      <div class="footer-brand">
+      <div>
         <h2>{profile.brand.name}</h2>
         <p>{profile.brand.summary}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Navigate</p>
+        <div class="footer-links">
+          <button type="button" on:click={() => setView("work")}>Work</button>
+          <button type="button" on:click={() => setView("services")}>Services</button>
+          <button type="button" on:click={() => setView("about")}>About</button>
+          <button type="button" on:click={() => setView("contact")}>Contact</button>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Contact</p>
+        <p>{profile.brand.email}</p>
         <p>{profile.brand.location}</p>
-      </div>
-
-      <div>
-        <h3>Quick Links</h3>
-        <div class="footer-links">
-          {#each profile.nav as item}
-            <button type="button" on:click={() => setView(item.id)}>{item.label}</button>
-          {/each}
-        </div>
-      </div>
-
-      <div>
-        <h3>Services</h3>
-        <div class="footer-links">
-          <span>Performance Ads</span>
-          <span>CRM Systems</span>
-          <span>Data Dashboards</span>
-          <span>ERP Solutions</span>
-          <span>Automation</span>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 Thomas Ogolla. All rights reserved.</p>
-        <div>
-          <button type="button">Privacy Policy</button>
-          <button type="button">Terms of Service</button>
-        </div>
       </div>
     </footer>
   </div>

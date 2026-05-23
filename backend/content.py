@@ -1,308 +1,511 @@
 PROFILE_DATA = {
     "brand": {
-        "name": "Thomas Ogolla",
+        "name": "Tom Ogolla",
+        "positioning": "CX | Performance | Ads",
         "summary": (
-            "Performance Growth Systems for businesses that need better data, "
-            "better tracking, better campaigns, and better operational visibility."
+            "A performance-first consultancy helping growing businesses improve "
+            "how they attract customers, convert demand, manage operations, and "
+            "measure what works."
         ),
         "location": "Nairobi, Kenya",
+        "email": "info@tomogolla.co.ke",
     },
     "nav": [
-        {"id": "home", "label": "Home"},
+        {"id": "work", "label": "Work"},
         {"id": "services", "label": "Services"},
-        {"id": "framework", "label": "Framework"},
-        {"id": "projects", "label": "Projects"},
-        {"id": "experience", "label": "Experience"},
         {"id": "about", "label": "About"},
         {"id": "contact", "label": "Contact"},
     ],
     "images": {
-        "meeting": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=900&q=80",
-        "dashboard": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80",
-        "planning": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80",
-        "team": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80",
-        "workshop": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=80",
-        "analytics": "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?w=900&q=80",
+        "hero": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=80",
+        "systems": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80",
+        "commerce": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=80",
+        "crm": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=80",
+        "dashboard": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80",
+        "operations": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=80",
+        "brand": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1400&q=80",
     },
     "home": {
-        "eyebrow": "DATA · ERP · CRM · PERFORMANCE GROWTH",
-        "headline": "I help businesses turn ads, data, CRM, and operations into measurable growth systems.",
-        "accent": "measurable growth systems.",
-        "lead": (
-            "From Meta and Google Ads tracking to CRM workflows, dashboards, "
-            "ERP processes, and performance reporting - I build systems that "
-            "reduce wasted spend, improve visibility, and help teams scale with "
-            "clearer decisions."
+        "headline": "Performance-first systems for brands ready to grow with clarity.",
+        "subheadline": (
+            "I help businesses connect acquisition, CRM, e-commerce, ERP, dashboards, "
+            "and reporting into systems that make growth easier to measure, manage, "
+            "and scale."
         ),
-        "actions": [
-            {"label": "Explore Services", "view": "services", "style": "primary"},
-            {"label": "View Projects", "view": "projects", "style": "secondary"},
-            {"label": "Book a Strategy Call", "view": "contact", "style": "outline"},
+        "summary": (
+            "Strategy, systems, and execution across brand, acquisition, CRM, ERP, "
+            "e-commerce, dashboards, and growth reporting."
+        ),
+        "ctas": [
+            {"label": "View Work", "view": "work", "style": "primary"},
+            {"label": "Explore Services", "view": "services", "style": "secondary"},
         ],
-        "problem": {
-            "title": (
-                "Most growth systems do not fail because of effort. "
-                "They fail because the data is fragmented."
-            ),
-            "items": [
-                "Ad spend is not connected to backend revenue",
-                "CRM data is scattered or underused",
-                "Teams rely on spreadsheets instead of structured systems",
-                "Reporting is slow, manual, or unclear",
-                "Campaign performance is hard to connect to sales outcomes",
-                "Creative testing lacks structure",
-                "Operations, finance, sales, and marketing do not share one source of truth",
-            ],
-        },
-        "servicesTitle": "Performance Growth Systems",
-        "servicesLead": (
-            "For businesses that need better data, better tracking, better "
-            "campaigns, and better operational visibility."
+        "framework": [
+            "Acquisition architecture",
+            "Commerce systems",
+            "CRM workflows",
+            "ERP visibility",
+            "Decision-ready reporting",
+        ],
+        "aboutPreview": (
+            "Tom is a Shopify Partner and growth systems professional working across "
+            "customer experience, Meta and Google Ads, CRM, ERP, dashboards, SEO, "
+            "brand systems, and process automation."
         ),
-        "workLabel": "WORK IN PRACTICE",
+        "finalCta": {
+            "headline": "Need a clearer growth system?",
+            "body": "Let's connect your marketing, sales, operations, and reporting.",
+        },
     },
     "services": {
-        "title": "Services",
-        "lead": (
-            "Comprehensive performance growth systems that connect marketing, "
-            "sales, data, and operations into one measurable infrastructure."
+        "headline": "Services built around performance, not vanity.",
+        "subheadline": (
+            "I help businesses improve the systems that drive growth: acquisition, "
+            "commerce, CRM, operations, reporting, and decision-making."
         ),
-        "items": [
+        "categories": [
             {
-                "title": "Performance Ads & Tracking Systems",
+                "title": "Performance & Acquisition Architecture",
                 "description": (
-                    "Meta and Google Ads setup, tracking structure, campaign reporting, "
-                    "CAC visibility, conversion tracking, and performance measurement."
+                    "Design and structure paid and organic growth systems across Meta, "
+                    "Google, SEO, landing pages, tracking, customer experience, payback, "
+                    "and LTV strategy."
                 ),
-                "tags": ["Campaign Setup", "Conversion Tracking", "Performance Reporting", "CAC/LTV Analysis"],
+                "includes": [
+                    "Meta and Google campaign structure",
+                    "Customer experience and offer alignment",
+                    "SEO foundations",
+                    "Acquisition funnel planning",
+                    "Landing page and conversion review",
+                    "Payback and LTV strategy",
+                    "Growth reporting",
+                ],
+            },
+            {
+                "title": "Commerce & Shopify Systems",
+                "description": (
+                    "As a Shopify Partner, build and improve e-commerce foundations for "
+                    "brands that need better product visibility, checkout flow, tracking, "
+                    "store performance, and operational structure."
+                ),
+                "includes": [
+                    "Shopify store setup",
+                    "Shopify customization",
+                    "Shopify extension direction",
+                    "Store optimization for conversion and customer experience",
+                    "Clean, maintainable frontend engineering",
+                    "Product/catalog structure",
+                    "UX improvements",
+                    "E-commerce reporting",
+                ],
             },
             {
                 "title": "CRM & Sales Pipeline Systems",
                 "description": (
-                    "CRM setup, lead capture workflows, deal registration, pipeline "
-                    "visibility, approval flows, and automated sales reporting."
+                    "Create CRM systems that help businesses capture, qualify, manage, "
+                    "and convert demand with clearer pipeline visibility."
                 ),
-                "tags": ["Lead Management", "Pipeline Automation", "Deal Registration", "Sales Reporting"],
-            },
-            {
-                "title": "Data Dashboards & Growth Reporting",
-                "description": (
-                    "Power BI or web dashboard reporting for ad spend, leads, sales, "
-                    "inventory, customer activity, and operational performance."
-                ),
-                "tags": ["Power BI Dashboards", "Custom Analytics", "KPI Tracking", "Real-time Reporting"],
+                "includes": [
+                    "CRM setup",
+                    "Sales pipeline design",
+                    "Lead capture workflows",
+                    "Deal registration systems",
+                    "Approval flows",
+                    "Sales reporting",
+                ],
             },
             {
                 "title": "ERP & Operations Visibility",
                 "description": (
-                    "Inventory tracking, workflow structuring, ERP process support, "
-                    "data cleanup, and operational reporting."
+                    "Structure business operations so teams can see inventory, workflows, "
+                    "finance inputs, and operational performance more clearly, with a "
+                    "growing functional consulting focus around Odoo ERP."
                 ),
-                "tags": ["Inventory Systems", "Process Automation", "ERP Implementation", "Data Quality"],
+                "includes": [
+                    "Odoo ERP functional consulting foundations",
+                    "ERP process support",
+                    "Inventory tracking",
+                    "Workflow mapping",
+                    "Spreadsheet-to-system migration",
+                    "Operational reporting",
+                    "Process documentation",
+                ],
             },
             {
-                "title": "Creative Testing & Digital Growth",
+                "title": "Data Dashboards & Growth Reporting",
                 "description": (
-                    "Landing page review, ad creative testing structure, SEO support, "
-                    "website optimization, and conversion-focused content systems."
+                    "Turn business activity into clear dashboards and reports that support "
+                    "better decisions."
                 ),
-                "tags": ["A/B Testing", "SEO Optimization", "Conversion Rate Optimization", "Content Strategy"],
+                "includes": [
+                    "Power BI dashboards",
+                    "Growth reporting",
+                    "Performance dashboards",
+                    "Stakeholder reports",
+                    "Data cleanup",
+                    "KPI tracking",
+                ],
             },
             {
-                "title": "Automation & Workflow Integration",
+                "title": "Brand, UI/UX & Digital Experience",
                 "description": (
-                    "APIs, Power Automate-style workflows, CRM notifications, document "
-                    "management, and team process automation."
+                    "Improve how the brand shows up across websites, stores, campaigns, "
+                    "and customer-facing touchpoints."
                 ),
-                "tags": ["API Integration", "Power Automate", "Workflow Design", "Process Automation"],
+                "includes": [
+                    "Brand systems",
+                    "Website UI/UX",
+                    "Digital content structure",
+                    "Conversion-focused design",
+                    "Service/product page improvements",
+                    "Visual consistency",
+                ],
             },
         ],
-        "caseStudies": [
-            {
-                "title": "From spreadsheets to operational visibility",
-                "problem": "Manual inventory tracking across 200+ SKUs causing data inconsistencies",
-                "solution": "Built centralized system with automated tracking and real-time reporting",
-                "result": "98% data accuracy, 15 hours/week saved",
-            },
-            {
-                "title": "From disconnected leads to CRM pipeline control",
-                "problem": "Lead data scattered across multiple platforms with no unified view",
-                "solution": "Implemented Dynamics 365 CRM with automated workflows and pipeline stages",
-                "result": "Complete pipeline visibility, 50% faster deal processing",
-            },
-            {
-                "title": "From unclear ad spend to measurable growth reporting",
-                "problem": "Unable to connect marketing spend to actual revenue outcomes",
-                "solution": "Created integrated tracking system linking ads to CRM and revenue data",
-                "result": "Clear CAC/LTV metrics, data-driven campaign optimization",
-            },
+        "engagements": [
+            "Audit the current growth and operations stack",
+            "Define the system gaps and decision-ready metrics",
+            "Build or improve the workflows, storefronts, dashboards, and CRM structure",
+            "Turn the system into repeatable reporting and operating rhythm",
         ],
     },
-    "framework": {
-        "title": "The Growth Systems Framework",
-        "lead": (
-            "A proven 4-step methodology to transform fragmented operations "
-            "into integrated performance growth systems."
-        ),
-        "steps": [
-            {
-                "number": "01",
-                "title": "Diagnose",
-                "description": "Audit ads, CRM, data, workflows, reports, and revenue visibility.",
-                "points": ["Performance audit", "Data flow mapping", "Gap identification", "Opportunity assessment"],
-            },
-            {
-                "number": "02",
-                "title": "Connect",
-                "description": "Link tracking, CRM, dashboards, and operational systems.",
-                "points": ["System integration", "Data consolidation", "API connections", "Unified tracking"],
-            },
-            {
-                "number": "03",
-                "title": "Optimize",
-                "description": "Improve campaigns, funnels, reports, creative testing, and business workflows.",
-                "points": ["Campaign refinement", "Funnel optimization", "Process improvement", "Testing frameworks"],
-            },
-            {
-                "number": "04",
-                "title": "Scale",
-                "description": "Use clear KPIs, dashboards, and structured systems to support growth decisions.",
-                "points": ["KPI definition", "Dashboard creation", "Growth systems", "Decision support"],
-            },
-        ],
-    },
-    "projects": {
-        "title": "Featured Projects",
-        "lead": (
-            "Real-world implementations that transformed fragmented systems "
-            "into measurable growth infrastructure."
+    "work": {
+        "headline": "Work built around measurable growth systems.",
+        "subheadline": (
+            "Selected systems across commerce, CRM, ERP, reporting, acquisition, "
+            "brand, and operational visibility."
         ),
         "items": [
             {
-                "category": "CRM Development",
-                "title": "Deal Registration CRM System",
+                "slug": "mimipambo-growth-operating-system",
+                "featured": True,
+                "name": "MimiPambo Growth Operating System",
                 "description": (
-                    "A comprehensive CRM workflow solution for partner deal submissions, "
-                    "approvals, conditional stages, automated opportunity creation, "
-                    "document management, and team notifications."
+                    "A connected commerce, CRM, ERP, inventory, and reporting system for "
+                    "a growing product-based brand."
                 ),
-                "technologies": ["Dynamics 365", "Dataverse", "Power Automate", "SharePoint", "Teams"],
-                "metrics": [
-                    {"value": "5+", "label": "Workflow Stages"},
-                    {"value": "20+", "label": "Automation Rules"},
-                    {"value": "4", "label": "Integration Points"},
+                "domain": "Jewelry and Fashion brand",
+                "period": "Recent",
+                "websiteUrl": "https://mimipambo.com/",
+                "image": "https://mimipambo.com/cdn/shop/articles/How_to_Choose_the_Right_Gold_Bracelet_for_Any_Occasion_a1e021ae-d311-41cd-9677-05ea5132336d_460x.jpg?v=1741252937",
+                "tags": ["#EcommerceSystems", "#GrowthReporting"],
+                "outcome": (
+                    "Improved operational visibility across 200+ SKUs and supported "
+                    "a 40% lift in online sales performance."
+                ),
+                "overview": (
+                    "MimiPambo needed a stronger operating layer connecting product, "
+                    "commerce, inventory, CRM, and reporting."
+                ),
+                "challenge": (
+                    "The business needed clearer visibility across SKUs, sales activity, "
+                    "customer pipeline, and digital growth performance."
+                ),
+                "solution": (
+                    "Tom supported the store, operations, CRM structure, reporting, "
+                    "and acquisition architecture so growth activity could be managed "
+                    "with cleaner visibility."
+                ),
+                "highlights": [
+                    {
+                        "title": "Design & Engineering",
+                        "description": (
+                            "Blazing-fast frontends and clean, maintainable code built "
+                            "to reduce cost down the line. Advanced features, built for "
+                            "long-term impact."
+                        ),
+                    },
+                    {
+                        "title": "Store Optimization",
+                        "description": (
+                            "More revenue, not more ad spend. Data-backed improvements "
+                            "that boost conversions and customer experience where it "
+                            "matters most."
+                        ),
+                    },
                 ],
-                "pipeline": ["Submit", "Review", "Approve", "Create", "Notify"],
+                "services": [
+                    "Shopify store optimization",
+                    "ERP and inventory visibility",
+                    "CRM and sales pipeline structure",
+                    "Data dashboards and growth reporting",
+                    "Paid and organic acquisition architecture",
+                    "Payback and LTV strategy",
+                    "Brand and digital experience improvements",
+                ],
             },
             {
-                "category": "ERP / Operations",
-                "title": "Inventory & CRM System",
+                "slug": "the-good-flea-commerce-pipeline-system",
+                "featured": True,
+                "name": "The Good Flea Commerce & Pipeline System",
                 "description": (
-                    "Built a centralized inventory tracking and CRM system covering "
-                    "200+ product SKUs with real-time visibility and automated reporting."
+                    "A Shopify, CRM, acquisition, and e-commerce operations system built "
+                    "to support clearer selling and growth tracking."
                 ),
-                "technologies": ["SQL", "Power BI", "CRM Integration"],
-                "metrics": [
-                    {"value": "200+", "label": "Product SKUs"},
-                    {"value": "98%", "label": "Data Accuracy"},
-                    {"value": "15 hrs/wk", "label": "Time Saved"},
+                "domain": "Commerce and retail platform",
+                "period": "Recent",
+                "websiteUrl": "https://thegoodflea.com/",
+                "image": "https://thegoodflea.com/cdn/shop/files/nyc-homepage-hero_1.webp?v=1770825137&width=535",
+                "tags": ["#ShopifyCustomization", "#SalesPipeline"],
+                "outcome": (
+                    "Created a more structured commerce and customer pipeline foundation "
+                    "for growth."
+                ),
+                "overview": (
+                    "The Good Flea needed a custom shopify extention for vendor pipeline management "
+                    "to support selling, customer capture, and growth tracking."
+                ),
+                "challenge": (
+                    "Commerce, acquisition, and customer pipeline activity needed to "
+                    "work together more clearly."
+                ),
+                "solution": (
+                    "Tom structured Shopify, acquisition direction, SEO foundations, "
+                    "and sales pipeline thinking into one growth system."
+                ),
+                "highlights": [
+                    {
+                        "title": "Design & Engineering",
+                        "description": (
+                            "Blazing-fast frontends and clean, maintainable code built "
+                            "to reduce cost down the line. Advanced features, built for "
+                            "long-term impact."
+                        ),
+                    },
+                    {
+                        "title": "Store Optimization",
+                        "description": (
+                            "More revenue, not more ad spend. Data-backed improvements "
+                            "that boost conversions and customer experience where it "
+                            "matters most."
+                        ),
+                    },
                 ],
-                "pipeline": [],
+                "services": [
+                    "Shopify setup and customization",
+                    "Shopify extension direction",
+                    "CRM and sales pipeline",
+                    "Paid and organic acquisition architecture",
+                    "SEO",
+                    "Payback and LTV strategy",
+                ],
             },
             {
-                "category": "Digital Growth",
-                "title": "E-commerce Performance Optimization",
+                "slug": "karim-salon-spa-digital-experience",
+                "featured": False,
+                "name": "Karim Salon & Spa Digital Experience",
                 "description": (
-                    "Improved Shopify e-commerce sales performance by 40% through "
-                    "redesign, UX improvements, and conversion optimization."
+                    "A brand, POS, Shopify, UI/UX, and acquisition setup for a service-led "
+                    "beauty and wellness business."
                 ),
-                "technologies": ["Shopify", "Analytics", "UX Design", "A/B Testing"],
-                "metrics": [
-                    {"value": "+40%", "label": "Sales Increase"},
-                    {"value": "+25%", "label": "Conversion Rate"},
-                    {"value": "+35%", "label": "User Engagement"},
+                "domain": "Beauty and wellness",
+                "period": "Recent",
+                "websiteUrl": "https://karimsalonandspa.com/",
+                "image": "https://karimsalonandspa.com/cdn/shop/files/DSC05148.png?v=1753296757&width=2400",
+                "tags": ["#BrandExperience", "#AcquisitionArchitecture"],
+                "outcome": (
+                    "Built a stronger digital foundation for customer acquisition, "
+                    "booking, service visibility, and online presentation."
+                ),
+                "overview": (
+                    "Karim Salon & Spa needed a more coherent digital experience for "
+                    "service visibility, customer acquisition, and operations."
+                ),
+                "challenge": (
+                    "Brand presentation, booking visibility, commerce setup, and "
+                    "acquisition channels needed a stronger foundation."
+                ),
+                "solution": (
+                    "Tom supported POS setup, Shopify setup, UI/UX direction, SEO, "
+                    "and paid/organic acquisition architecture."
+                ),
+                "services": [
+                    "POS setup",
+                    "Shopify store setup",
+                    "Brand and UI/UX",
+                    "Paid and organic acquisition architecture",
+                    "Meta and Google acquisition setup",
+                    "SEO",
                 ],
-                "pipeline": [],
             },
-        ],
-    },
-    "experience": {
-        "title": "Experience Highlights",
-        "lead": (
-            "Proven track record in building data systems, CRM solutions, "
-            "and performance growth infrastructure."
-        ),
-        "stats": [
-            {"value": "200+", "label": "Product SKUs", "detail": "Centralized inventory tracking system"},
-            {"value": "+40%", "label": "Sales Growth", "detail": "E-commerce performance improvement"},
-            {"value": "5+", "label": "Dashboard Systems", "detail": "Program tracking and stakeholder reporting"},
-            {"value": "D365 BC", "label": "ERP Extensions", "detail": "AL and C# development"},
-        ],
-        "expertise": [
-            {"title": "Data & Analytics", "skills": ["SQL", "Python", "Power BI", "Statistical Analysis", "Reporting", "Dashboards", "Data Visualization"]},
-            {"title": "ERP & CRM", "skills": ["Microsoft Dynamics 365", "Business Central", "Dataverse", "CRM Workflows", "ERP Systems", "Process Design"]},
-            {"title": "Automation & Backend", "skills": ["APIs", "Power Automate", "Git", "JavaScript", "C#", "AL", "Integration Design"]},
-            {"title": "Growth & Digital", "skills": ["Meta/Google Ads", "SEO", "Website Optimization", "Brand Strategy", "Business Development", "Partnership Growth"]},
-        ],
-        "notableWork": [
-            {"title": "Built a centralized inventory tracking and CRM system covering 200+ product SKUs", "detail": "Enabled real-time inventory visibility and automated reporting"},
-            {"title": "Improved Shopify e-commerce sales performance by 40% through redesign and UX improvements", "detail": "Focused on conversion optimization and user experience"},
-            {"title": "Designed dashboards and reports for program tracking and stakeholder reporting", "detail": "Created actionable insights using Power BI and data visualization"},
-            {"title": "Worked on Microsoft Dynamics 365 Business Central extensions using AL and C#", "detail": "Custom ERP development and integration"},
-            {"title": "Built a Deal Registration CRM solution using Dynamics 365, Dataverse, Power Automate, SharePoint, and Teams", "detail": "End-to-end workflow automation with multi-platform integration"},
+            {
+                "slug": "african-pharmaceutical-network-digital-growth-system",
+                "featured": True,
+                "name": "African Pharmaceutical Network Digital Growth System",
+                "description": (
+                    "A brand, CRM, reporting, dashboard, SEO, and acquisition system for "
+                    "a professional healthcare network."
+                ),
+                "domain": "Healthcare professional network",
+                "period": "Recent",
+                "websiteUrl": "https://africanpharmanetwork.net/",
+                "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=80",
+                "tags": ["#GrowthReporting", "#DigitalBrandSystems"],
+                "outcome": (
+                    "Improved stakeholder reporting, digital visibility, program tracking, "
+                    "and acquisition readiness."
+                ),
+                "overview": (
+                    "African Pharmaceutical Network needed a stronger digital and reporting "
+                    "foundation for visibility, tracking, and stakeholder communication."
+                ),
+                "challenge": (
+                    "Program tracking, digital visibility, CRM activity, reporting, and "
+                    "acquisition readiness needed to connect more clearly."
+                ),
+                "solution": (
+                    "Tom supported brand and digital development, CRM pipeline support, "
+                    "dashboards, reporting, acquisition architecture, SEO, and website optimization."
+                ),
+                "services": [
+                    "Brand and digital development",
+                    "CRM and sales pipeline support",
+                    "Data dashboards",
+                    "Growth reporting",
+                    "Paid and organic acquisition architecture",
+                    "SEO",
+                    "Website optimization",
+                ],
+            },
+            {
+                "slug": "digital-qatalyst-partner-crm-system",
+                "featured": False,
+                "name": "Digital Qatalyst Partner CRM System",
+                "description": (
+                    "A deal registration CRM system for partner deal submissions, approvals, "
+                    "opportunity creation, and sales workflow visibility."
+                ),
+                "domain": "Partner sales operations",
+                "period": "Recent",
+                "websiteUrl": "https://digitalqatalyst.com/",
+                "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&q=80",
+                "tags": ["#CRMSystems", "#WorkflowAutomation"],
+                "outcome": (
+                    "Streamlined partner deal registration and approval workflows through "
+                    "a structured CRM pipeline."
+                ),
+                "overview": (
+                    "Digital Qatalyst needed a more structured way to manage partner deal "
+                    "submissions, approvals, opportunity creation, and team notifications."
+                ),
+                "challenge": (
+                    "Partner workflow activity needed clearer pipeline stages, conditional "
+                    "approval logic, and better visibility across tools."
+                ),
+                "solution": (
+                    "Tom designed a CRM workflow using Microsoft Dynamics 365, Dataverse, "
+                    "Power Automate, SharePoint, and Teams notifications."
+                ),
+                "services": [
+                    "CRM and sales pipeline design",
+                    "Microsoft Dynamics 365",
+                    "Dataverse",
+                    "Power Automate",
+                    "SharePoint integration",
+                    "Teams notifications",
+                    "Conditional approval workflows",
+                ],
+            },
+            {
+                "slug": "scroll-bila-troll-brand-system",
+                "featured": False,
+                "name": "Scroll Bila Troll Brand System",
+                "description": (
+                    "A brand identity and digital presence project for a public-facing initiative."
+                ),
+                "domain": "Public-facing initiative",
+                "period": "Recent",
+                "websiteUrl": "https://linktr.ee/scrollbilatroll6",
+                "image": "https://scrollbilatroll.co.ke/static/img/african-females-shopping-online-while-sitting-park.jpg",
+                "tags": ["#BrandSystems", "#DigitalExperience"],
+                "outcome": (
+                    "Built a clearer visual and digital identity foundation for public communication."
+                ),
+                "overview": (
+                    "Scroll Bila Troll needed a clearer public-facing identity and digital "
+                    "presence for communication."
+                ),
+                "challenge": (
+                    "The initiative needed a stronger visual system and a more coherent "
+                    "digital communication foundation."
+                ),
+                "solution": (
+                    "Tom supported brand direction, website/digital presence, UI/UX "
+                    "direction, and communication system structure."
+                ),
+                "services": [
+                    "Brand direction",
+                    "Website/digital presence",
+                    "UI/UX direction",
+                    "Communication system",
+                ],
+            },
         ],
     },
     "about": {
-        "title": "About Thomas Ogolla",
-        "lead": "Data systems professional transforming business operations into measurable growth infrastructure.",
-        "background": [
+        "headline": "A systems-first operator working across data, CRM, ERP, commerce, and growth.",
+        "body": [
             (
-                "I am a BSc Actuarial Science graduate from Multimedia University "
-                "of Kenya with a strong foundation in statistics, risk management, "
-                "investment analysis, IT, predictive modeling, and leadership."
+                "Tom Ogolla is a Shopify Partner and Data, ERP, CRM, and performance "
+                "systems professional based in Nairobi. His background combines actuarial "
+                "science, data analysis, project management, ERP implementation, CRM "
+                "workflows, dashboard reporting, e-commerce systems, and digital growth."
             ),
             (
-                "My practical experience spans ERP consulting, CRM development, "
-                "data dashboards, website optimization, business development, and "
-                "digital campaigns. I specialize in connecting fragmented business "
-                "systems into unified performance growth infrastructure."
+                "The work sits between strategy and execution: understanding the business "
+                "model, structuring the systems behind growth, and making reporting useful "
+                "enough to support better decisions."
             ),
             (
-                "Based in Nairobi, I work with businesses to transform their approach "
-                "to data, operations, and growth by building systems that provide "
-                "clarity, automation, and measurable results."
+                "His specialty is building stronger customer experiences and connecting "
+                "them to Meta and Google Ads, Shopify storefronts, CRM workflows, ERP "
+                "visibility, and reporting. He is also developing functional consulting "
+                "depth with Odoo ERP."
             ),
         ],
-        "competencies": [
-            {"title": "Data & Analytics", "description": "Statistical modeling, SQL, Python, Power BI reporting"},
-            {"title": "ERP & CRM Systems", "description": "Dynamics 365, Business Central, workflow automation"},
-            {"title": "Performance Growth", "description": "Ads tracking, conversion optimization, growth systems"},
-            {"title": "Automation & Integration", "description": "APIs, Power Automate, system integration"},
+        "positioning": [
+            "Working across business operations and technical systems.",
+            "A Shopify Partner with practical experience across commerce systems, CRM, ERP, dashboards, SEO, and growth reporting.",
+            "Developing Odoo ERP functional consulting capability for operations visibility.",
+            "Focusing on systems that improve visibility, execution, and measurable outcomes.",
+        ],
+        "thinking": [
+            "Growth needs infrastructure.",
+            "Data should guide decisions.",
+            "CRM and ERP systems should reduce operational friction.",
+            "Ads need clean tracking and clear reporting.",
+            "Brand, product, sales, and operations should work together.",
+        ],
+        "capabilities": [
+            "Shopify Partner commerce systems",
+            "Customer experience strategy",
+            "Meta and Google Ads architecture",
+            "CRM workflows and sales pipelines",
+            "Odoo ERP functional consulting foundations",
+            "ERP process and inventory visibility",
+            "Power BI dashboards and reporting",
+            "SEO, acquisition, and growth tracking",
+            "Brand, UI/UX, and digital experience",
         ],
     },
     "contact": {
-        "title": "Need clearer growth visibility?",
-        "lead": "Let's build the system that connects your marketing, sales, data, and operations.",
-        "formTitle": "Request a Growth Systems Audit",
-        "services": [
-            "Performance Ads & Tracking",
-            "CRM & Sales Pipeline",
-            "Data Dashboards & Reporting",
-            "ERP & Operations",
-            "Creative Testing & Growth",
-            "Automation & Integration",
-            "Full Growth Systems Audit",
+        "headline": "Let's build a clearer growth system.",
+        "subheadline": (
+            "Use this page to start a conversation about acquisition, CRM, ERP, "
+            "Shopify, dashboards, reporting, or operational visibility."
+        ),
+        "serviceOptions": [
+            "Performance & Acquisition Architecture",
+            "Commerce & Shopify Systems",
+            "CRM & Sales Pipeline Systems",
+            "ERP & Operations Visibility",
+            "Data Dashboards & Growth Reporting",
+            "Brand, UI/UX & Digital Experience",
         ],
         "details": [
-            {"label": "Email", "value": "thomas@growthsystems.com"},
+            {"label": "Email", "value": "info@tomogolla.co.ke"},
             {"label": "Location", "value": "Nairobi, Kenya"},
-            {"label": "Availability", "value": "Available for new projects"},
-        ],
-        "expectations": [
-            "Response within 24 hours",
-            "Free initial consultation to understand your needs",
-            "Clear proposal with timeline and deliverables",
-            "Transparent communication throughout",
+            {"label": "Availability", "value": "Available for selected projects"},
         ],
     },
 }
