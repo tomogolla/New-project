@@ -5,8 +5,10 @@
   let error = "";
   let currentView = "home";
   let currentProjectSlug = "";
+  let currentPostSlug = "";
 
   $: projects = profile?.work?.items ?? [];
+  $: posts = profile?.blog?.posts ?? [];
   $: featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
   $: activeProject =
     projects.find((project) => project.slug === currentProjectSlug) ?? projects[0];
@@ -17,6 +19,11 @@
     projects.length > 1
       ? projects[(activeProjectIndex + 1) % projects.length]
       : null;
+  $: activePost =
+    posts.find((post) => post.slug === currentPostSlug) ?? posts[0];
+  $: activePostIndex = posts.findIndex((post) => post.slug === activePost?.slug);
+  $: nextPost =
+    posts.length > 1 ? posts[(activePostIndex + 1) % posts.length] : null;
 
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -25,12 +32,21 @@
   const setView = (view) => {
     currentView = view;
     currentProjectSlug = "";
+    currentPostSlug = "";
     scrollTop();
   };
 
   const openProject = (slug) => {
     currentProjectSlug = slug;
+    currentPostSlug = "";
     currentView = "project";
+    scrollTop();
+  };
+
+  const openPost = (slug) => {
+    currentPostSlug = slug;
+    currentProjectSlug = "";
+    currentView = "post";
     scrollTop();
   };
 
@@ -72,14 +88,14 @@
     <header class="topbar">
       <button class="brand" type="button" on:click={() => setView("home")}>
         <span>{profile.brand.name}</span>
-
+        <small>{profile.brand.positioning}</small>
       </button>
 
       <nav class="nav" aria-label="Primary">
         {#each profile.nav as item}
           <button
             type="button"
-            class:active={currentView === item.id || (item.id === "work" && currentView === "project")}
+            class:active={currentView === item.id || (item.id === "blog" && currentView === "post") || (item.id === "work" && currentView === "project")}
             on:click={() => setView(item.id)}
           >
             {item.label}
@@ -459,6 +475,72 @@
           </button>
         </section>
       </main>
+    {:else if currentView === "blog"}
+      <main class="page-shell">
+        <section class="page-hero">
+          <p class="eyebrow">Blog</p>
+          <h1>{profile.blog.headline}</h1>
+          <p>{profile.blog.subheadline}</p>
+        </section>
+
+        <section class="blog-list" aria-label="Blog posts">
+          {#each posts as post}
+            <button class="blog-card" type="button" on:click={() => openPost(post.slug)}>
+              <img src={post.image} alt={`${post.title} article preview`} />
+              <div>
+                <p class="eyebrow">{post.category} / {post.readTime}</p>
+                <h2>{post.title}</h2>
+                <p>{post.excerpt}</p>
+                <span>{post.date}</span>
+              </div>
+            </button>
+          {/each}
+        </section>
+      </main>
+    {:else if currentView === "post" && activePost}
+      <main class="page-shell blog-post-shell">
+        <article class="blog-post">
+          <button class="back-link" type="button" on:click={() => setView("blog")}>
+            Back to Blog
+          </button>
+          <header class="post-hero">
+            <p class="eyebrow">{activePost.category} / {activePost.readTime}</p>
+            <h1>{activePost.title}</h1>
+            <p>{activePost.excerpt}</p>
+            <span>{activePost.date}</span>
+          </header>
+
+          <img class="post-cover" src={activePost.image} alt={`${activePost.title} cover`} />
+
+          <div class="post-body">
+            {#each activePost.body as section}
+              <section>
+                <h2>{section.heading}</h2>
+                {#each section.paragraphs as paragraph}
+                  <p>{paragraph}</p>
+                {/each}
+              </section>
+            {/each}
+          </div>
+        </article>
+
+        <section class="project-footer-cta">
+          <div>
+            <p class="eyebrow">Keep reading</p>
+            <h2>{nextPost ? nextPost.title : "Back to the blog."}</h2>
+          </div>
+          <div class="project-footer-actions">
+            {#if nextPost}
+              <button class="button secondary" type="button" on:click={() => openPost(nextPost.slug)}>
+                Next Post
+              </button>
+            {/if}
+            <button class="button primary" type="button" on:click={() => setView("contact")}>
+              Start a Project
+            </button>
+          </div>
+        </section>
+      </main>
     {:else if currentView === "contact"}
       <main class="page-shell">
         <section class="page-hero">
@@ -519,6 +601,9 @@
       <div>
         <h2>{profile.brand.name}</h2>
         <p>{profile.brand.summary}</p>
+        <a class="footer-download" href="/portfolio.md" download="Tom-Ogolla-Portfolio.md">
+          Download portfolio
+        </a>
       </div>
       <div>
         <p class="eyebrow">Navigate</p>
@@ -526,6 +611,7 @@
           <button type="button" on:click={() => setView("work")}>Work</button>
           <button type="button" on:click={() => setView("services")}>Services</button>
           <button type="button" on:click={() => setView("about")}>About</button>
+          <button type="button" on:click={() => setView("blog")}>Blog</button>
           <button type="button" on:click={() => setView("contact")}>Contact</button>
         </div>
       </div>

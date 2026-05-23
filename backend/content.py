@@ -14,6 +14,7 @@ PROFILE_DATA = {
         {"id": "work", "label": "Work"},
         {"id": "services", "label": "Services"},
         {"id": "about", "label": "About"},
+        {"id": "blog", "label": "Blog"},
         {"id": "contact", "label": "Contact"},
     ],
     "images": {
@@ -486,6 +487,130 @@ PROFILE_DATA = {
             "Power BI dashboards and reporting",
             "SEO, acquisition, and growth tracking",
             "Brand, UI/UX, and digital experience",
+        ],
+    },
+    "blog": {
+        "headline": "Notes on growth systems, commerce, and decision-ready reporting.",
+        "subheadline": (
+            "Practical writing on the systems behind better acquisition, customer "
+            "experience, Shopify operations, CRM workflows, ERP visibility, and reporting."
+        ),
+        "posts": [
+            {
+                "slug": "growth-needs-infrastructure",
+                "title": "Growth Needs Infrastructure, Not Just More Traffic",
+                "date": "2026-05-23",
+                "readTime": "5 min read",
+                "category": "Growth Systems",
+                "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80",
+                "excerpt": (
+                    "More traffic only helps when the business can capture demand, "
+                    "convert it, fulfill it, and understand what worked."
+                ),
+                "body": [
+                    {
+                        "heading": "Traffic is only one part of the system",
+                        "paragraphs": [
+                            (
+                                "A lot of businesses treat growth as a traffic problem. More Meta ads, "
+                                "more Google campaigns, more content, more impressions. Those channels "
+                                "matter, but traffic without infrastructure usually creates noise."
+                            ),
+                            (
+                                "The stronger question is whether the business can turn attention into "
+                                "a clean customer journey: a clear offer, a fast storefront or website, "
+                                "a usable CRM, operational visibility, and reporting that shows what "
+                                "actually moved."
+                            ),
+                        ],
+                    },
+                    {
+                        "heading": "The operating layer matters",
+                        "paragraphs": [
+                            (
+                                "Growth infrastructure connects acquisition, customer experience, CRM, "
+                                "commerce, ERP, dashboards, and reporting. When those parts are split "
+                                "apart, teams spend too much time guessing."
+                            ),
+                            (
+                                "When they work together, the business can see where demand comes from, "
+                                "how customers behave, what operations can support, and which decisions "
+                                "should come next."
+                            ),
+                        ],
+                    },
+                    {
+                        "heading": "Better growth feels calmer",
+                        "paragraphs": [
+                            (
+                                "The goal is not to make the system more complicated. It is to make the "
+                                "important parts visible enough that the team can act with less friction."
+                            ),
+                            (
+                                "That is the core of performance-first consulting: build the systems "
+                                "behind clearer growth, sharper operations, and measurable outcomes."
+                            ),
+                        ],
+                    },
+                ],
+            },
+            {
+                "slug": "store-optimization-before-ad-spend",
+                "title": "Store Optimization Before More Ad Spend",
+                "date": "2026-05-23",
+                "readTime": "4 min read",
+                "category": "Commerce",
+                "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=80",
+                "excerpt": (
+                    "Before increasing acquisition budgets, improve the storefront, customer "
+                    "experience, tracking, and reporting that turn demand into revenue."
+                ),
+                "body": [
+                    {
+                        "heading": "More spend can hide weak conversion",
+                        "paragraphs": [
+                            (
+                                "If a Shopify store is slow, confusing, under-tracked, or hard to buy "
+                                "from, more ad spend can make the problem more expensive. The store "
+                                "needs to carry the demand that acquisition creates."
+                            ),
+                            (
+                                "Store optimization is about improving the parts that customers feel: "
+                                "speed, product clarity, navigation, checkout confidence, and the path "
+                                "from interest to purchase."
+                            ),
+                        ],
+                    },
+                    {
+                        "heading": "Customer experience is a performance lever",
+                        "paragraphs": [
+                            (
+                                "Better customer experience is not decoration. It affects conversion, "
+                                "repeat purchase, average order value, and how much useful data the "
+                                "business can collect."
+                            ),
+                            (
+                                "For product-based brands, Shopify, CRM, inventory, reporting, and ads "
+                                "should be treated as one connected system rather than separate tasks."
+                            ),
+                        ],
+                    },
+                    {
+                        "heading": "Optimization gives ads better ground",
+                        "paragraphs": [
+                            (
+                                "Meta and Google campaigns perform better when the destination is clear, "
+                                "the offer is easy to understand, and measurement is clean enough to "
+                                "separate signal from noise."
+                            ),
+                            (
+                                "The practical order is simple: improve the customer journey, clean up "
+                                "tracking, understand payback and LTV, then scale spend with more confidence."
+                            ),
+                        ],
+                    },
+                ],
+            },
         ],
     },
     "contact": {
