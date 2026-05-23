@@ -6,6 +6,21 @@
   let currentView = "home";
   let currentProjectSlug = "";
   let currentPostSlug = "";
+  let contactForm = {
+    name: "",
+    email: "",
+    company: "",
+    website: "",
+    service: "",
+    message: ""
+  };
+  let contactStatus = "";
+  let contactStatusType = "";
+  let isSubmittingContact = false;
+  let newsletterEmail = "";
+  let newsletterStatus = "";
+  let newsletterStatusType = "";
+  let isSubmittingNewsletter = false;
 
   $: projects = profile?.work?.items ?? [];
   $: posts = profile?.blog?.posts ?? [];
@@ -50,6 +65,77 @@
     scrollTop();
   };
 
+  const submitContact = async () => {
+    contactStatus = "";
+    contactStatusType = "";
+    isSubmittingContact = true;
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(contactForm)
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Your message could not be sent.");
+      }
+
+      contactStatus = result.message || "Thanks - your message has been sent successfully.";
+      contactStatusType = "success";
+      contactForm = {
+        name: "",
+        email: "",
+        company: "",
+        website: "",
+        service: profile?.contact?.serviceOptions?.[0] ?? "",
+        message: ""
+      };
+    } catch (err) {
+      contactStatus = err instanceof Error ? err.message : "Your message could not be sent.";
+      contactStatusType = "error";
+    } finally {
+      isSubmittingContact = false;
+    }
+  };
+
+  const submitNewsletter = async () => {
+    newsletterStatus = "";
+    newsletterStatusType = "";
+    isSubmittingNewsletter = true;
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: newsletterEmail,
+          source: "website_footer"
+        })
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Your subscription could not be saved.");
+      }
+
+      newsletterStatus = result.message || "You're subscribed - thanks for joining the newsletter.";
+      newsletterStatusType = "success";
+      newsletterEmail = "";
+    } catch (err) {
+      newsletterStatus =
+        err instanceof Error ? err.message : "Your subscription could not be saved.";
+      newsletterStatusType = "error";
+    } finally {
+      isSubmittingNewsletter = false;
+    }
+  };
+
   onMount(async () => {
     try {
       const response = await fetch("/api/profile");
@@ -58,6 +144,7 @@
       }
 
       profile = await response.json();
+      contactForm.service = profile.contact.serviceOptions[0] ?? "";
     } catch (err) {
       error = err instanceof Error ? err.message : "Unknown error";
     }
@@ -550,26 +637,26 @@
         </section>
 
         <section class="contact-layout">
-          <form class="contact-form">
+          <form class="contact-form" on:submit|preventDefault={submitContact}>
             <label>
               Name
-              <input placeholder="Your name" />
+              <input bind:value={contactForm.name} placeholder="Your name" required />
             </label>
             <label>
               Email
-              <input type="email" placeholder="you@company.com" />
+              <input bind:value={contactForm.email} type="email" placeholder="you@company.com" required />
             </label>
             <label>
               Company
-              <input placeholder="Company name" />
+              <input bind:value={contactForm.company} placeholder="Company name" />
             </label>
             <label>
               Website
-              <input placeholder="https://example.com" />
+              <input bind:value={contactForm.website} placeholder="https://example.com" />
             </label>
             <label>
               What do you need help with?
-              <select>
+              <select bind:value={contactForm.service}>
                 {#each profile.contact.serviceOptions as option}
                   <option>{option}</option>
                 {/each}
@@ -577,9 +664,14 @@
             </label>
             <label>
               Message
-              <textarea rows="6" placeholder="Tell me what is fragmented, unclear, manual, or underperforming."></textarea>
+              <textarea bind:value={contactForm.message} rows="6" placeholder="Tell me what is fragmented, unclear, manual, or underperforming." required></textarea>
             </label>
-            <button class="button primary full" type="button">Start the conversation</button>
+            {#if contactStatus}
+              <p class={`form-status ${contactStatusType}`}>{contactStatus}</p>
+            {/if}
+            <button class="button primary full" type="submit" disabled={isSubmittingContact}>
+              {isSubmittingContact ? "Sending..." : "Start the conversation"}
+            </button>
           </form>
 
           <aside class="contact-aside">
@@ -614,6 +706,27 @@
           <button type="button" on:click={() => setView("blog")}>Blog</button>
           <button type="button" on:click={() => setView("contact")}>Contact</button>
         </div>
+      </div>
+      <div>
+        <p class="eyebrow">Newsletter</p>
+        <p>Get practical notes on customer experience, acquisition, Shopify, CRM, ERP, and reporting.</p>
+        <form class="newsletter-form" on:submit|preventDefault={submitNewsletter}>
+          <label>
+            <span>Email address</span>
+            <input
+              bind:value={newsletterEmail}
+              type="email"
+              placeholder="you@company.com"
+              required
+            />
+          </label>
+          {#if newsletterStatus}
+            <p class={`newsletter-status ${newsletterStatusType}`}>{newsletterStatus}</p>
+          {/if}
+          <button type="submit" disabled={isSubmittingNewsletter}>
+            {isSubmittingNewsletter ? "Subscribing..." : "Subscribe"}
+          </button>
+        </form>
       </div>
       <div>
         <p class="eyebrow">Contact</p>
